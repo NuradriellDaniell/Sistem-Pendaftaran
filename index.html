@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sistem Pendaftaran Siswa</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f2f2f2;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .container {
+      background: white;
+      width: 90%;
+      max-width: 400px;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+      padding: 20px;
+      transition: all 0.3s ease;
+    }
+
+    .header {
+      color: white;
+      text-align: center;
+      padding: 10px;
+      border-radius: 5px;
+      margin-bottom: 20px;
+    }
+
+    .header.red { background: #e63946; }
+    .header.blue { background: #003399; }
+
+    h2, h3, p {
+      margin: 0;
+      text-align: center;
+    }
+
+    input[type="text"], input[type="password"] {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      font-size: 14px;
+    }
+
+    .btn {
+      background: #003399;
+      color: white;
+      border: none;
+      padding: 10px;
+      border-radius: 4px;
+      cursor: pointer;
+      width: 100%;
+      font-size: 15px;
+      margin-top: 10px;
+    }
+
+    .btn:hover {
+      background: #002266;
+    }
+
+    .checkbox {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      margin: 10px 0;
+      font-size: 13px;
+    }
+
+    .note {
+      font-size: 12px;
+      color: #555;
+      margin-top: 10px;
+      text-align: center;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    label {
+      font-weight: bold;
+      font-size: 13px;
+    }
+
+    .radio-group {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      margin: 8px 0;
+      font-size: 13px;
+    }
+
+    @media (max-width: 480px) {
+      .container {
+        padding: 15px;
+        width: 95%;
+      }
+      .btn {
+        font-size: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+
+    <!-- Page 1: Login -->
+    <div id="page1">
+      <div class="header red">
+        <h2>POLITEKNIK KUCHING SARAWAK</h2>
+        <p>SISTEM PENDAFTARAN SISWA</p>
+      </div>
+
+      <label>No. Kad Pengenalan / No. Matriks:</label>
+      <input type="text" placeholder="Masukkan ID anda">
+
+      <label>Password:</label>
+      <input type="password" placeholder="Masukkan kata laluan">
+
+      <div class="checkbox">
+        <input type="checkbox" id="ingat">
+        <label for="ingat">Ingat Saya</label>
+      </div>
+
+      <button type="button" class="btn" onclick="nextPage(2)">Log Masuk</button>
+      <p class="note">Makluman: Siswa hanya dibenarkan memasukkan No. Kad Pengenalan / No. Matriks dan dilarang menggunakan maklumat palsu.</p>
+    </div>
+
+    <!-- Page 2 -->
+    <div id="page2" class="hidden">
+      <div class="header blue">
+        <h3>PENDAFTARAN SISWA</h3>
+      </div>
+
+      <label>Nama Penuh (Huruf Besar Semua):</label>
+      <input type="text">
+
+      <label>No. Kad Pengenalan:</label>
+      <input type="text">
+
+      <label>Jantina:</label>
+      <div class="radio-group">
+        <input type="radio" name="jantina" value="Lelaki"> Lelaki
+        <input type="radio" name="jantina" value="Perempuan"> Perempuan
+      </div>
+
+      <label>Bangsa:</label>
+      <input type="text">
+
+      <label>Alamat Rumah:</label>
+      <input type="text">
+
+      <label>No. Telefon:</label>
+      <input type="text">
+
+      <button type="button" class="btn" onclick="nextPage(3)">Next</button>
+    </div>
+
+    <!-- Page 3 -->
+    <div id="page3" class="hidden">
+      <div class="header blue">
+        <h3>PENDAFTARAN SISWA</h3>
+      </div>
+
+      <label>Tarikh Lahir:</label>
+      <input type="text" placeholder="DD/MM/YYYY">
+
+      <label>Tempat Lahir:</label>
+      <input type="text">
+
+      <label>Alamat Semasa Berkuliah:</label>
+      <input type="text">
+
+      <label>Penjaga Semasa (Jika Ada):</label>
+      <input type="text">
+
+      <label>No. Telefon Penjaga:</label>
+      <input type="text">
+
+      <button type="button" class="btn" onclick="nextPage(4)">Next</button>
+    </div>
+
+    <!-- Page 4 -->
+    <div id="page4" class="hidden">
+      <div class="header blue">
+        <h3>PENDAFTARAN SISWA</h3>
+      </div>
+
+      <label>Kursus:</label>
+      <input type="text">
+
+      <label>Jabatan:</label>
+      <input type="text">
+
+      <label>Semester:</label>
+      <input type="text">
+
+      <label>No. Matriks:</label>
+      <input type="text">
+
+      <label>No. Kad Pengenalan:</label>
+      <input type="text">
+
+      <button type="button" class="btn" onclick="selesai()">Done</button>
+    </div>
+
+  </div>
+
+  <script>
+    function nextPage(pageNumber) {
+      for (let i = 1; i <= 4; i++) {
+        document.getElementById('page' + i).classList.add('hidden');
+      }
+      document.getElementById('page' + pageNumber).classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function selesai() {
+      alert("Pendaftaran Selesai!");
+      // optionally reset semula page
+      nextPage(1);
+    }
+  </script>
+
+</body>
+</html>
